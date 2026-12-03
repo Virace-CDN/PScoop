@@ -1,0 +1,75 @@
+{
+    "version": "6.3.3",
+    "description": "Route links to different browsers and profiles based on rules.",
+    "homepage": "https://www.aloneguid.uk/projects/bt/",
+    "license": "Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://codeberg.org/aloneguid/bt/releases/download/6.3.3/BrowserTamer-6.3.3-win64.msi",
+            "hash": "cfe374e3cd2386a2c9469a474236a94f291b014a0bd5bad983a3698104736dc0"
+        }
+    },
+    "extract_dir": "LocalApp\\BrowserTamer",
+    "pre_install": [
+        "if ($global) { throw 'Browser Tamer 仅支持当前用户安装。' }"
+    ],
+    "post_install": [
+        "$exe = Join-Path $dir 'bt.exe'",
+        "$command = '\"{0}\" \"%1\"' -f $exe",
+        "$client = 'Software\\Clients\\StartMenuInternet\\BrowserTamer'",
+        "$handler = 'Software\\Classes\\BrowserTamerHTM'",
+        "$protocol = 'Software\\Classes\\x-bt'",
+        "$registration = [ordered]@{",
+        "    $client = @{ '' = 'Browser Tamer' }",
+        "    \"$client\\DefaultIcon\" = @{ '' = \"$exe,0\" }",
+        "    \"$client\\shell\\open\\command\" = @{ '' = ('\"{0}\"' -f $exe) }",
+        "    \"$client\\Capabilities\" = @{ ApplicationName = 'Browser Tamer'; ApplicationDescription = 'Redirects URLs to a browser of your choice.'; ApplicationIcon = \"$exe,0\" }",
+        "    \"$client\\Capabilities\\URLAssociations\" = @{ http = 'BrowserTamerHTM'; https = 'BrowserTamerHTM'; 'x-bt' = 'BrowserTamerHTM' }",
+        "    \"$client\\Capabilities\\FileAssociations\" = @{ '.htm' = 'BrowserTamerHTM'; '.html' = 'BrowserTamerHTM' }",
+        "    $handler = @{ '' = 'Browser Tamer Document' }",
+        "    \"$handler\\Application\" = @{ ApplicationName = 'Browser Tamer' }",
+        "    \"$handler\\DefaultIcon\" = @{ '' = \"$exe,0\" }",
+        "    \"$handler\\shell\\open\\command\" = @{ '' = $command }",
+        "    $protocol = @{ '' = 'URL:BrowserTamer Protocol'; 'URL Protocol' = '' }",
+        "    \"$protocol\\shell\\open\\command\" = @{ '' = $command }",
+        "    'Software\\RegisteredApplications' = @{ 'Browser Tamer' = \"$client\\Capabilities\" }",
+        "}",
+        "foreach ($entry in $registration.GetEnumerator()) {",
+        "    $key = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey($entry.Key)",
+        "    try {",
+        "        foreach ($value in $entry.Value.GetEnumerator()) {",
+        "            $key.SetValue($value.Key, $value.Value)",
+        "        }",
+        "    } finally { $key.Dispose() }",
+        "}"
+    ],
+    "post_uninstall": [
+        "if (Get-PSCallStack | Where-Object { $_.ScriptName -like '*\\scoop-update.ps1' }) { return }",
+        "$handler = 'HKCU:\\Software\\Classes\\BrowserTamerHTM'",
+        "$commandKey = Get-Item -LiteralPath \"$handler\\shell\\open\\command\" -ErrorAction SilentlyContinue",
+        "$expectedCommand = '\"{0}\" \"%1\"' -f (Join-Path $refdir 'bt.exe')",
+        "if ($commandKey -and $commandKey.GetValue('') -eq $expectedCommand) {",
+        "    Remove-ItemProperty -LiteralPath 'HKCU:\\Software\\RegisteredApplications' -Name 'Browser Tamer' -ErrorAction SilentlyContinue",
+        "    Remove-Item -LiteralPath 'HKCU:\\Software\\Clients\\StartMenuInternet\\BrowserTamer', $handler, 'HKCU:\\Software\\Classes\\x-bt' -Recurse -ErrorAction Stop",
+        "}"
+    ],
+    "bin": "bt.exe",
+    "shortcuts": [
+        [
+            "bt.exe",
+            "Browser Tamer"
+        ]
+    ],
+    "checkver": {
+        "url": "https://codeberg.org/api/v1/repos/aloneguid/bt/releases/latest",
+        "jsonpath": "$.tag_name"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://codeberg.org/aloneguid/bt/releases/download/$version/BrowserTamer-$version-win64.msi"
+            }
+        }
+    },
+    "notes": "在 Windows 的「设置 → 应用 → 默认应用」中选择 Browser Tamer。"
+}
