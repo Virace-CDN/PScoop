@@ -36,9 +36,10 @@
             "    }",
             "    $line",
             "}",
-            "Set-Content -Path $iniPath -Value $updatedContent"
+            "Set-Content -Path $iniPath -Value $updatedContent -Encoding Unicode"
         ]
     },
+    "post_install": "& \"$bucketsdir\\pscoop\\scripts\\Sync-ChromePlus.ps1\" -ChromePlusDir $original_dir -Architecture $architecture -GlobalInstall:$global",
     "checkver": "github",
     "autoupdate": {
         "url": "https://github.com/Bush2021/chrome_plus/releases/download/$version/Chrome++_v$version_x86_x64_arm64.7z"
