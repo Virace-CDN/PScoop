@@ -1,11 +1,11 @@
 {
     "##": "抖音",
-    "version": "8.8.0",
+    "version": "8.8.1",
     "description": "Douyin PC Client",
     "homepage": "https://www.douyin.com/",
     "license": "Freeware",
-    "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/douyin-pc-client/7044145585217083655/releases/540056698/8.8.0/win32-x64/douyin-v8.8.0-win32-x64-default.exe#/dl.7z",
-    "hash": "e1539faa4e7ab16f5c3f5530ff4a12d159043d2886f7e30cc7a25662f57d7f3e",
+    "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/douyin-pc-client/7044145585217083655/releases/593955887/8.8.1/win32-x64/douyin-v8.8.1-win32-x64-default.exe#/dl.7z",
+    "hash": "c6e786dcba6996f99f1acedde972774b4a5fc4222c78207cc1ad0e6bfb367b5a",
     "installer": {
         "script": [
             "Remove-Item \"$dir\\*\" -Exclude 'app.7z' -Force -Recurse",
