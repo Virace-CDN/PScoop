@@ -1,5 +1,5 @@
 {
-    "version": "159.0.8154.33",
+    "version": "160.0.8195.7",
     "description": "Fast, secure, and free web browser, built for the modern web.",
     "homepage": "https://www.google.com/chrome/beta",
     "depends": "pscoop/chromeplus",
@@ -9,8 +9,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "http://www.google.com/dl/release2/chrome/ad5qleimopvibikppaxug4hqzqyq_159.0.8154.33/159.0.8154.33_chrome_installer.exe#/dl.7z",
-            "hash": "278ce6c0656bb487aebaf062157bd9d80c41e32e01225991f8f2a1c8e5fdfce0"
+            "url": "http://www.google.com/dl/release2/chrome/htrwogh56phvm7h6hgwfts7zxm_160.0.8195.7/160.0.8195.7_chrome_installer.exe#/dl.7z",
+            "hash": "568109f3583f24afa72e19492bc278a98b33664843df2433a22ba267a141a0af"
         }
     },
     "installer": {
