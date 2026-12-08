@@ -1,12 +1,12 @@
 {
-    "version": "00.00.57.05",
+    "version": "00.00.58.05",
     "description": "虎牙英雄联盟助手（独立运行，无需安装虎牙客户端）。",
     "homepage": "https://www.huya.com/",
     "license": "Proprietary",
     "architecture": {
         "64bit": {
-            "url": "https://download.huya.com/lolhexguide/00.00.57.05/lolhexguide_00.00.00.57.7z",
-            "hash": "ef2e1fd1dc3ab607a71299a89e9414ce7a46e06dde4ed87df81f476065c2565c"
+            "url": "https://download.huya.com/lolhexguide/00.00.58.05/lolhexguide_00.00.00.58.7z",
+            "hash": "44d87330a0348573d9f3920268d888c888adeb36b88e3ea36b1e8673685bac49"
         }
     },
     "pre_install": [
