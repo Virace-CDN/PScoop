@@ -1,13 +1,13 @@
 {
-    "version": "3.34.7",
+    "version": "3.34.8",
     "description": "An AI code editor",
     "homepage": "https://www.cursor.com/",
     "license": "freeware",
     "depends": "main/innounp",
     "architecture": {
         "64bit": {
-            "url": "https://downloads.cursor.com/production/10b615d7de9ede7eac520f24017dcc3f9ac8cdbc/win32/x64/user-setup/CursorUserSetup-x64-3.34.7.exe",
-            "hash": "3c94ef1e3b783eeaf26e55abea3ef7f52b52de0b5a0ec773ab4e6de42065c32c"
+            "url": "https://downloads.cursor.com/production/c46d33c724e6701d300a14fedf90b9b3af416377/win32/x64/user-setup/CursorUserSetup-x64-3.34.8.exe",
+            "hash": "0cbbed57a71ddf1f2d9d1828f9351fe5419505fc7738e2fc1ecda42facebe084"
         }
     },
     "pre_install": [
