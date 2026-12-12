@@ -1,5 +1,5 @@
 {
-    "version": "9.9.38.54985",
+    "version": "9.9.38.55539",
     "description": "An instant messaging software service developed by Tencent",
     "homepage": "https://im.qq.com/pcqq/index.shtml",
     "license": {
@@ -8,8 +8,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://qqdl.gtimg.cn/qqfile/QQNT/9.9.38/beta/c2c6fcad/QQ9.9.38.54985_x64.exe#/dl.7z",
-            "hash": "505515ca321d6ca003ab2f3fbab1fd1f8ab2ccd9451d0507c9a29022a3f1dce2"
+            "url": "https://qqdl.gtimg.cn/qqfile/QQNT/9.9.38/beta/048c4216/QQ9.9.38.55539_x64.exe#/dl.7z",
+            "hash": "b67714246a9a8abc1dbc253611acc686300f9b70f6862937d487973c84096407"
         }
     },
     "extract_dir": "Files",
