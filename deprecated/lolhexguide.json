@@ -15,7 +15,7 @@
         "if (Get-Process lolhexguide, GameBoxServer -ErrorAction SilentlyContinue) { throw '请先退出英雄联盟助手及 GameBoxServer。' }",
         "if (!(Test-Path \"$dir\\lolhexguide.exe\") -or !(Test-Path \"$dir\\GameBoxServer.exe\")) { throw '官方压缩包布局已改变：缺少助手或后台入口。' }",
         "$repo = if ($url -and (Test-Path -LiteralPath $url -PathType Leaf)) { Split-Path (Split-Path $url) } elseif ($bucket) { Join-Path $bucketsdir $bucket } else { throw '无法确定清单所在仓库。' }",
-        "$launcher = Join-Path $repo 'third-party\\HuyaLolLauncher.exe'",
+        "$launcher = Join-Path $repo 'deprecated\\HuyaLolLauncher.exe'",
         "if ((Get-FileHash -LiteralPath $launcher -Algorithm SHA256).Hash -ne 'b4150db8b09c0cb637f745c232bc63fb1b975b15b5b915053296b2f7601799bc') { throw '启动器 SHA256 校验失败。' }",
         "Copy-Item -LiteralPath $launcher -Destination \"$dir\\HuyaLolLauncher.exe\"",
         "Copy-Item -LiteralPath (Join-Path $repo 'scripts\\Utils.psm1') -Destination \"$dir\\scoop-utils.psm1\""
