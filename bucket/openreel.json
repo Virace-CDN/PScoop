@@ -1,0 +1,48 @@
+{
+    "version": "2.0.5",
+    "description": "Desktop video editor with a multi-track timeline, keyframe animation and effects.",
+    "homepage": "https://github.com/Augani/openreel-video",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Augani/openreel-video/releases/download/v2.0.5/OpenReel-2.0.5-x64.exe#/dl.7z",
+            "hash": "a5f0865ab81c650f0c712c213c4ec0ff8b46a5ae5a7de63a4c1d8259f7788c60"
+        }
+    },
+    "pre_install": [
+        "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
+        "Remove-Item -LiteralPath \"$dir\\`$PLUGINSDIR\", \"$dir\\`$R0\" -Recurse -Force"
+    ],
+    "post_install": [
+        "Import-Module \"$bucketsdir\\pscoop\\scripts\\Utils.psm1\" -Scope Local -ErrorAction Stop",
+        "Mount-ExternalRuntimeData -Source \"$persist_dir\\.openreel\" -Target \"$env:USERPROFILE\\.openreel\""
+    ],
+    "post_uninstall": [
+        "Import-Module \"$bucketsdir\\pscoop\\scripts\\Utils.psm1\" -Scope Local -ErrorAction Stop",
+        "Dismount-ExternalRuntimeData -Source \"$persist_dir\\.openreel\" -Target \"$env:USERPROFILE\\.openreel\""
+    ],
+    "bin": [
+        [
+            "OpenReel.exe",
+            "openreel",
+            "--user-data-dir=\"$persist_dir\\User Data\""
+        ]
+    ],
+    "shortcuts": [
+        [
+            "OpenReel.exe",
+            "OpenReel",
+            "--user-data-dir=\"$persist_dir\\User Data\""
+        ]
+    ],
+    "persist": "User Data",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Augani/openreel-video/releases/download/v$version/OpenReel-$version-x64.exe#/dl.7z"
+            }
+        }
+    },
+    "notes": "请通过 openreel 命令或 Scoop 快捷方式启动，直接运行 OpenReel.exe 会使用系统默认配置目录。请使用 scoop update openreel 更新。"
+}

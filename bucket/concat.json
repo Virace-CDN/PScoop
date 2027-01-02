@@ -1,0 +1,38 @@
+{
+    "version": "0.2.15",
+    "description": "Video editor with a multi-track timeline, automatic captions and local AI tools.",
+    "homepage": "https://github.com/jub0t/Concat",
+    "license": "AGPL-3.0-or-later",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/jub0t/Concat/releases/download/v0.2.15/Concat-0.2.15-windows-x86_64-setup.exe",
+            "hash": "e7b16414eaaf921efcc9ab7f6f456dada669de3b36f5870029b95f7e75291315"
+        }
+    },
+    "innosetup": true,
+    "bin": "concat.exe",
+    "shortcuts": [
+        [
+            "concat.exe",
+            "Concat"
+        ],
+        [
+            "concat.exe",
+            "Concat (safe graphics)",
+            "--software"
+        ]
+    ],
+    "persist": "portable",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/jub0t/Concat/releases/download/v$version/Concat-$version-windows-x86_64-setup.exe"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS"
+        }
+    },
+    "notes": "便携模式下，设置、最近项目列表和下载的模型保存在 $persist_dir\\portable。请使用 scoop update concat 更新。"
+}
